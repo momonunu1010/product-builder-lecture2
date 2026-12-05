@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf8f4">
+<title>동물상 테스트 | 강아지상 vs 고양이상</title>
+<meta name="description" content="사진 한 장으로 알아보는 나의 동물상 테스트">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap brand"><span aria-hidden="true">🐾</span> 동물상 테스트</div></header>
+<main class="wrap">
+  <section class="intro">
+    <div class="types" aria-hidden="true"><span>🐶</span><b>VS</b><span>🐱</span></div>
+    <h1>나는 어떤 <em>동물상</em>일까?</h1>
+    <p>사진 한 장으로 알아보는 강아지상과 고양이상</p>
+  </section>
+  <section class="panel" aria-label="동물상 테스트">
+    <div class="preview" id="preview">
+      <button type="button" id="drop" class="drop">
+        <span class="photo-icon" aria-hidden="true">▧</span>
+        <strong>얼굴 사진을 올려주세요</strong>
+        <span>클릭하거나 사진을 여기로 드래그하세요</span>
+      </button>
+      <img id="photo" alt="테스트에 사용할 사진" hidden>
+      <video id="camera" autoplay muted playsinline aria-label="카메라 미리보기" hidden></video>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <div class="actions">
+      <button id="upload" class="primary" type="button">사진 선택</button>
+      <button id="webcam" type="button">카메라 켜기</button>
+      <button id="reset" type="button" hidden>다시 하기</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+    <section id="result" aria-labelledby="result-title" hidden>
+      <h2 id="result-title"></h2>
+      <div id="scores"></div>
+      <p class="note">점수는 이 사진에 대한 모델의 예측값이에요.</p>
+    </section>
+  </section>
+  <p class="privacy">사진은 브라우저에서만 처리돼요. 강아지와 고양이 이미지로 학습한 모델의 결과는 재미로 봐 주세요.</p>
+</main>
+</body>
+</html>
